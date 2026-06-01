@@ -1,0 +1,22 @@
+<!-- <div mat-dialog-title class="titulo">
+    <span>{{operacion}}</span>
+</div>  -->
+<mat-toolbar color="primary">{{operacion}}</mat-toolbar>
+<form [formGroup]="form" (ngSubmit)="operate()">
+    <div mat-dialog-content class="content">
+
+        <div class="row">
+            <mat-form-field appearance="outline">
+                <mat-label>Descripcion</mat-label>
+                <input formControlName="description" matInput autocomplete="off" />
+            </mat-form-field>
+        </div>        
+        
+    </div>
+
+    <div mat-dialog-actions class="action">
+        <button type="submit" mat-raised-button color="primary">Registrar</button>
+        <button mat-raised-button color="accent" type="button" (click)="close()">Cancelar</button>
+    </div>
+</form>
+

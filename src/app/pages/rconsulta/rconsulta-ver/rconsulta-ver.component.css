@@ -1,0 +1,48 @@
+mat-toolbar {
+  height: 40px;
+  padding: 8px;
+  justify-content: center;
+  text-align: center;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+/* .action {
+  justify-content: center;
+  text-align: center;
+} */
+
+.example-full-width {
+  width: 100%;
+}
+
+.titulo {
+  text-align: center;
+}
+
+.textarea-full-width {
+  height: 200px;
+  width: 100%;
+  /* border-style: solid;*/
+}
+.form1 {
+  padding-top: 20px;
+}
+
+.mainDiv mat-card {
+  padding: 0px;
+}
+/*
+    .action {
+    background-color: blue;
+      width: 100%;
+   
+      text-align: center;
+  }
+    
+  button {
+  
+     flex:1;
+  }*/

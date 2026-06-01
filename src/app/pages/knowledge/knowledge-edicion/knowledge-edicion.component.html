@@ -1,0 +1,359 @@
+<div class="container">
+    <div fxLayoutAlign="start start" fxFlexFill class="mainDiv">
+
+        <mat-card fxFlex="100%">
+
+            <mat-toolbar color="primary">{{operacion}}</mat-toolbar>
+
+            <mat-card-content>
+                <form [formGroup]="form" fxLayout="column" class="form1">
+                    <!-- <form [formGroup]="form" fxLayout="row wrap" fxLayoutAlign="stretch" class="form1"> -->
+
+                    <div [hidden]="true">
+                        <mat-form-field>
+                            <input matInput placeholder="ID" required formControlName="idKrecord">
+                        </mat-form-field>
+                    </div>
+                    <!-- FILA 1   -->
+                    <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="25px">
+                        <!-- PRIMERA COLUMNA -->
+                        <div fxLayout="column" fxFlex="30%" fxFlex.sm="100%" fxFlex.xs="100%"
+                            fxFlexAlign="space-evenly stretch">
+
+                            <mat-form-field appearance="outline">
+                                <mat-label>Ticket</mat-label>
+                                <input formControlName="ticket" matInput autocomplete="off" />
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline">
+                                <mat-label>Titulo</mat-label>
+                                <input formControlName="titleError" matInput autocomplete="off" />
+                            </mat-form-field>
+
+
+                            <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="10px">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Sistema</mat-label>
+                                    <mat-select formControlName="sistema" [(ngModel)]="selectedtipoSistema"
+                                        (ngModelChange)="selectSistema($event)">
+                                        <!-- <option value="0">Selecciona una opción</option> -->
+                                        <mat-option *ngFor="let s of tipoSis" [value]="s.idSistema">
+                                            {{s.description}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+
+                                <button mat-fab color="primary" (click)="registrarDialogSistema(0)">
+                                    <mat-icon>add</mat-icon>
+                                </button>
+
+                            </div>
+
+                            <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="10px">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Categoria</mat-label>
+                                    <mat-select formControlName="categoria" [(ngModel)]="selectedCategoria"
+                                        (ngModelChange)="selectcat($event)">
+                                        <!-- <option value="0">Selecciona una opción</option> -->
+                                        <mat-option *ngFor="let c of tipoCat" [value]="c.idCategoria">
+                                            {{c.description}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+
+                                <button mat-fab color="primary" (click)="registrarDialogCategoria(0)">
+                                    <mat-icon>add</mat-icon>
+                                </button>
+
+                            </div>
+                        </div>
+                        <!-- SEGUNDA COLUMNA -->
+                        <div fxLayout="column" fxFlex="70%" fxFlex.sm="100%" fxFlex.xs="100%">
+                            <!-- class="estilo-filas-form1" -->
+
+                            <mat-form-field appearance="outline">
+                                <mat-label>Descripcion del Error</mat-label>
+                                <textarea formControlName="description" matInput autocomplete="off"
+                                    class="textarea-full-width">
+                                </textarea>
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline">
+                                <mat-label>Solucion</mat-label>
+                                <textarea formControlName="des_solucion" matInput autocomplete="off"
+                                    class="textarea-full-width">
+                                </textarea>
+                            </mat-form-field>
+
+                        </div>
+                    </div>
+
+
+                    <!-- FILA 2   -->
+                    <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="15px">
+
+                        <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="10px">
+
+                            <mat-form-field appearance="outline">
+                                <mat-label>Base de Datos</mat-label>
+                                <mat-select formControlName="parametro" [(ngModel)]="selectedParametro"
+                                    (ngModelChange)="selectpar($event)">
+                                    <!-- <option value="0">Selecciona una opción</option> -->
+                                    <mat-option *ngFor="let p of tipoPar" [value]="p.idParametro">
+                                        {{p.titulo}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+
+                            <!--   <button mat-fab color="primary" (click)="registrarDialogParametro(0)">
+                                <mat-icon>add</mat-icon>
+                            </button> -->
+
+
+                            <mat-form-field>
+                                <mat-label>Select a date</mat-label>
+                                <input matInput [matDatepicker]="picker" formControlName="fechaReg" [min]="minDate">
+                                <mat-hint>DD/MM/YYYY</mat-hint>
+                                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                <mat-datepicker #picker></mat-datepicker>
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline">
+                                <mat-label>Issue</mat-label>
+                                <input formControlName="issue" matInput autocomplete="off" />
+                            </mat-form-field>
+
+                        </div>
+
+
+                        <div fxLayout="column" fxFlex="50%" fxFlex.sm="100%" fxFlex.xs="100%"
+                            fxFlexAlign="space-evenly stretch">
+
+                            <mat-form-field appearance="outline">
+                                <mat-label>Titulo Query</mat-label>
+                                <input formControlName="titulo" matInput autocomplete="off" />
+                            </mat-form-field>
+
+                        </div>
+                    </div>
+
+                    <!-- FILA 3  -->
+                    <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="15px">
+
+                        <div [hidden]="true">
+                            <mat-form-field>
+                                <input matInput placeholder="idCon" required formControlName="idConsulta">
+                            </mat-form-field>
+                        </div>
+
+                        <div fxLayout="column" fxFlex="50%" fxFlex.sm="100%" fxFlex.xs="100%"
+                            fxFlexAlign="space-evenly stretch">
+
+                            <mat-form-field appearance="outline">
+                                <mat-label>Previos Querys</mat-label>
+                                <textarea formControlName="prevquery" matInput autocomplete="off"
+                                    class="textarea-full-width1"></textarea>
+                            </mat-form-field>
+
+                        </div>
+
+                        <div fxLayout="column" fxFlex="50%" fxFlex.sm="100%" fxFlex.xs="100%"
+                            fxFlexAlign="space-evenly stretch">
+
+                            <mat-form-field appearance="outline">
+                                <mat-label>Querys</mat-label>
+                                <textarea formControlName="primquery" matInput autocomplete="off"
+                                    class="textarea-full-width1"></textarea>
+                            </mat-form-field>
+                        </div>
+
+                    </div>
+                    @if (isEdit) {
+                    <!-- FILA 3.1  -->
+                    <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="15px">
+
+                        <mat-checkbox (click)="actualizarMonitoreo()" color="primary"
+                            [checked]="opcMonitoreo">Monitoreo</mat-checkbox>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Responsable</mat-label>
+                            <mat-select formControlName="responsable" [(ngModel)]="selectedresponsable"
+                                (ngModelChange)="selectResponsable($event)">
+                                <!-- <option value="0">Selecciona una opción</option> -->
+                                <mat-option *ngFor="let p of tipoRes" [value]="p.idParametro">
+                                    {{p.titulo}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Estado</mat-label>
+                            <mat-select formControlName="estado" [(ngModel)]="selectedestado"
+                                (ngModelChange)="selectedEstado($event)">
+                                <!-- <option value="0">Selecciona una opción</option> -->
+                                <mat-option *ngFor="let p of tipoEst" [value]="p.idParametro">
+                                    {{p.titulo}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                    </div>
+                    }
+                    <!-- PARA UTIILIZAR EL @if se debe considerar crear una variable boolean en el ts. -->
+                    @if (!isEdit) {
+                    <!-- FILA 4   -->
+                    <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="15px">
+                        <!-- class="estilo-filas-form1" -->
+                        <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="10px">
+
+                            <mat-form-field appearance="outline">
+                                <mat-label>Imagen Error</mat-label>
+                                <input formControlName="nomImagen" matInput autocomplete="off" value="{{labelFile}}" />
+                            </mat-form-field>
+
+                            <!-- <p>{{labelFile}}</p> -->
+                            <input id="fileToUpload" type="file" (change)="selectFile($event)" style="display:none;">
+
+                            <button mat-fab color="primary" onclick="document.getElementById('fileToUpload').click()">
+                                <mat-icon>add</mat-icon>
+                            </button>
+
+                            <button mat-fab color="primary" id="selectButton" (click)="fileInput.click()">
+                                <mat-icon>add</mat-icon>
+                            </button>
+                            <input type="file" #fileInput hidden multiple (change)="selectFile2($event)"
+                                style="display:none;">
+
+                            <mat-checkbox (click)="actualizarMonitoreo()" color="primary"
+                                [checked]="opcMonitoreo">Monitoreo</mat-checkbox>
+                        </div>
+
+                        <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="10px">
+                            
+
+                            <mat-form-field appearance="outline">
+                            <mat-label>Estado</mat-label>
+                            <mat-select formControlName="estado" [(ngModel)]="selectedestado"
+                                (ngModelChange)="selectedEstado($event)">
+                                <!-- <option value="0">Selecciona una opción</option> -->
+                                <mat-option *ngFor="let p of tipoEst" [value]="p.idParametro">
+                                    {{p.titulo}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+
+                        </div>
+                    </div>
+
+                    <!-- FILA 5  -->
+                    <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="15px">
+
+                        <div fxLayout="column" fxFlex="50%" fxFlex.sm="100%" fxFlex.xs="100%"
+                            fxFlexAlign="space-evenly stretch">
+
+                            <mat-card appearance="outlined">
+                                <mat-card-content>Archivos Adjuntos:</mat-card-content>
+                                <mat-list role="list">
+                                    <mat-list-item role="listitem" *ngFor="let arch of listadoArchivos; let i = index">
+                                        <div class="prueba">
+                                            <div>
+                                                {{i + 1}} {{ arch.nombre }}
+                                            </div>
+                                            <div>
+                                                <mat-icon (click)="deleteArchivos(i)" matTooltip="Eliminar Archivo"
+                                                    class="delete" fontIcon="delete"></mat-icon>
+                                            </div>
+                                        </div>
+                                    </mat-list-item>
+                                </mat-list>
+                            </mat-card>
+
+                            <!--  
+                                    <ul>
+                                        <li *ngFor="let det of listadoArchivos; let i = index">
+                                            <a href="">{{i + 1}}: {{det.nombre}}</a>
+                                            <mat-icon (click)="deleteArchivos(i)" matTooltip="Eliminar Archivo"
+                                                class="delete" fontIcon="delete"></mat-icon>
+
+                                            <comentado> <mat-card-subtitle>{{det.nombreArchivo}}
+                                                <mat-icon (click)="deleteArchivos(det.nombreArchivo)"
+                                                    matTooltip="Eliminar Archivo" class="delete" fontIcon="delete"></mat-icon>
+                                            </mat-card-subtitle> <comentar>
+                                        </li>
+                                    </ul> -->
+
+                        </div>
+
+                        <div fxLayout="column" fxFlex="50%" fxFlex.sm="100%" fxFlex.xs="100%"
+                            fxFlexAlign="space-evenly stretch">
+
+                            <mat-form-field appearance="outline">
+                                <mat-label>Responsable</mat-label>
+                                <mat-select formControlName="responsable" [(ngModel)]="selectedresponsable"
+                                    (ngModelChange)="selectResponsable($event)">
+                                    <!-- <option value="0">Selecciona una opción</option> -->
+                                    <mat-option *ngFor="let p of tipoRes" [value]="p.idParametro">
+                                        {{p.titulo}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+
+                        </div>
+                    </div>
+                    }
+
+                    <p></p>
+                    <!-- FILA 6  -->
+                    <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="15px">
+
+                        <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="15px">
+                            <button type="submit" color="primary" mat-raised-button
+                                (click)="operate()">Registrar</button>
+                            <button mat-raised-button color="accent" type="button"
+                                [routerLink]="['/pages/knowledge']">Cancelar</button>
+                        </div>
+                    </div>
+                </form>
+            </mat-card-content>
+        </mat-card>
+
+    </div>
+</div>
+
+<!-- ESTRCUTURA DE FORMULARIO -->
+<!-- <div class="container">
+    <div fxLayoutAlign="start start" fxFlexFill class="mainDiv">
+        <mat-card fxFlex="100%">
+            <mat-toolbar color="primary">{{operacion}}</mat-toolbar>
+            <mat-card-content>
+                <form [formGroup]="form" fxLayout="column" class="form1">
+
+                    //ESTR
+                    <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%"
+                    fxLayoutGap="15px">
+                    
+                        <div fxLayout="column" fxFlex="50%" fxFlex.sm="100%" fxFlex.xs="100%"
+                            fxFlexAlign="space-evenly stretch">
+                            //AGREGA LOS CONTROLES
+                        </div>
+                    
+                        <div fxLayout="column" fxFlex="50%" fxFlex.sm="100%" fxFlex.xs="100%"
+                            fxFlexAlign="space-evenly stretch">
+                            //AGREGA LOS CONTROLES
+                        </div>
+                    </div>
+                    <div fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%">
+                        <div fxLayout="row" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="25px">
+                            <button type="submit" color="primary" mat-raised-button
+                                (click)="operate()">Registrar</button>
+                
+                            <button mat-raised-button color="accent" type="button"
+                                [routerLink]="['/pages/knowledge']">Cancelar</button>
+                        </div>
+                    </div>
+                </form>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div> -->

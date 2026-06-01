@@ -1,0 +1,171 @@
+Angular	"Framework
+SPA = single page aplication"
+
+	
+Instalaciones Previas	Instalacion vs code
+	Instalacion Git bash
+	Instalacion Node.js
+	Instalacion Intellj IDEA Ultimate
+	instalamos postgres//verificar tener permisos, desactivar el antivirus
+	cargar base de datos
+	
+	
+	
+Plugins Vscode	angular essentials
+	 angular snippets
+	 angular language service
+	 material icon theme
+	
+Instalacion Angular	"node.js
+ visual studio code = no es un ide, es un editor generalmente se programa el framewor angular
+ npm = angular CLI (instalar)
+ Para window en terminal vscode utilizar gitbash."
+
+Revisar versiones	"node.js: node -v
+ npm: npm -v
+ para instalar angular local : npm install @angular/cli
+ para instalar angular global : npm install -g @angular/cli
+ para revisar la version: ng version"
+
+COMANDOS	
+"npm install -g @angular/cli  --(solo se ejecuta una vez) Para instalar angular  CLI
+=> ng new mediapp-frontend --Para crear un nuevo proyecto
+=>dir  -- para ver la carpeta.
+=>code .  --abren con el visual studio.
+
+---PARA RECONSTRUIR EL  
+node.module---
+npm install
+crear proyecto: ng new demo
+ ng new mediapp-frontend --Para crear un nuevo proyecto
+ se dirije a la carpeta creada
+ compilamos el proyecto: ng serve // ng s -o"
+
+CREAMOS PROYECTO
+angular"	"crear proyecto: ng new appRestaurantFront  (routing (yes) css(yes))
+Which stylesheet format would you like to use? CSS
+Do you want to enable Server-Side Rendering (SSR) and Static Site Generation (SSG/Prerendering)? No
+
+se dirije a la carpeta creada"
+"Agregamos angular material: ng add @angular/material  (npm install @angular/cdk --save  --Para instalar angular material)
+Would you like to proceed? Yes
+Choose a prebuilt theme name, or ""custom"" for a custom theme: (Use arrow keys)
+Indigo/Pink        [ Preview: https://material.angular.io?theme=indigo-pink ]
+ Set up global Angular Material typography styles? (y/N) y
+Include and enable animations
+Verificamos el package.jackson  =>   ""@angular/material"": ""^17.2.2"","
+	Creamos la carpeta:: material / model / services / pages
+	"Creamos carpeta que va contener todos los componentes de angular material: ng g m material
+
+CREATE src/app/material/material.module.ts (206 bytes)"
+	Creamos componentes necesarios en la carpeta pages:  ng g c pages/consulta --skip-tests
+
+Agregar FlexLayout	
+"configurando el componente principal y los styles.css
+ Agregar flex-layout => npm install @angular/flex-layout --save
+"
+configurando el archivo app.config.ts
+"Creamos y configuramos la carpeta enviroments 
+ng generate environments"
+	compilamos el proyecto: ng serve // ng s -o
+
+Entidades	
+"Creamos las entidades necesarias 
+habilitamos la opcion tsconfig.json  => ""strict"": false"
+
+Refactorizar rutas	
+"Se crear un nuevo archivo a nivel de carpeta pages, pages.routes.ts, quien va tener los accesos de 
+las carpetas principales antes de login (ver archhivo adjunto)
+En angular 17: ya no existe este archivo sino app.routes
+considerar el: <router-outlet></router-outlet>"
+
+"Consumo de servicioREST"
+
+"Creamos los archivos services 
+ng g s service/mesa --skip-tests
+Agregar TIPO DE GENERICOS EN SERVICES
+ng g s service/generic  --skip-tests"
+En el backEnd, se agrega el archivo CORS
+
+Insertando layout	
+ng g c pages/layout --skip-tests
+
+"Codificamos el componente ts"	
+"Codificamos el componente ts, tips:
+1.- la instancia del services debe ser realizada en el constructor y utilizada en el metodo ngOnit()
+2.- El error NullInjectorError:R3InjectorError es igual a nullPointException como en java
+3.- standlone: archivo nuevo de angular 17 en la cual se imports, los modulos
+4.- Se agrego datatableMaterial con las caracteristicas de referencias.
+     displayedColumns: string[] = ['descripcion','estado','nrocomensales','ubicacion','fechareg','acciones',];
+     dataSource = new MatTableDataSource<Mesa>();
+    //Enlazamos el ordenamiento y paginacion al datasource
+    @ViewChild(MatPaginator) paginator!: MatPaginator;
+    @ViewChild(MatSort) sort!: MatSort;
+5.-
+6.- Para trabajar con formulario se agregara el modulo ReactiveFormsModule
+7.- Hay dos manera de manejar el routerlink, cuando se quiere enviar parametros se utilizar: 
+     [routerLink]=""['editar',row.idMesa]"", de lo contrario se utilizaria como ruta de navegacion 
+     routerLink=""/pages/edit/""
+8.- Se utilizan subject, variables reactivas, tipo subjects, en la cual se crean dichas variables,revisar archivo.
+9.- Se utiliza el operador pipe, va permitir concatenar o llamar otro operador reactivo antes de conocer los datos
+     llamao switchMap este pide un bloque de parametros. revisar archivo"
+			
+combo_mat-select		Llenar informacion en un combo combo_mat-select
+Exportar data a excel	Extraer data y exportarla en excel en angular
+security	
+	configurar las clases necesarias para utilizar JWT
+	realizamos las cargas respectivas usuario,rol, menu
+	creamos login ts, html
+	"para que el tocken viaje a las demas paginas debemos agregar ;
+	npm install @auth0/angular-jwt  --  https://www.npmjs.com/package/@auth0/angular-jwt"
+	
+	
+	
+Server Error interceptor	
+Se crea carpeta y archivo que controlara los errores D:\wlinares\ProyectosFullStackJava\Proyecto Orion\APPMDAWALIFRONT\src\app\interceptor\server-errors-interceptor.ts
+	"se agrega codigo en el app.config.ts:
+
+provideHttpClient(withInterceptorsFromDi()),  
+        {
+            provide:HTTP_INTERCEPTORS,
+            useClass:ServerErrorsInterceptor,
+            multi:true
+        }
+"
+	
+	aplicativo front seguridad
+	crear proyecto
+	instalar angular material
+	instalar jwt // npm install @auth0/angular-jwt
+	agregamos interceptor
+	enviroment // ng generate environments
+	actualizamos app.config.ts
+	agregamos carpeta model
+	agregamos carpeta material
+	agregamos pages
+	agregamos carpeta pages/layout
+	agregamos carpeta pages/login
+	instalamos angular flex //npm i -s @ngbracket/ngx-layout @angular/cdk
+
+--FECHA
+
+Opción 1: Usando el pipe date en el HTML (Recomendado)
+
+{{ fecha | date:'dd/MM/yyyy' }}
+
+Ejemplos de formatos comunes
+Formato	Resultado
+date:'dd/MM/yyyy'	30/10/2025
+date:'yyyy-MM-dd'	2025-10-30
+date:'dd MMM yyyy'	30 Oct 2025
+date:'dd/MM/yyyy HH:mm'	30/10/2025 10:11
+date:'fullDate'	jueves, 30 de octubre de 2025
+
+Opción 2: Mostrar fecha y hora completa
+{{ fecha | date:'dd/MM/yyyy HH:mm:ss' }}
+
+Si Angular no reconoce el pipe
+
+Asegúrate de tener importado:
+
+import { CommonModule } from '@angular/common';

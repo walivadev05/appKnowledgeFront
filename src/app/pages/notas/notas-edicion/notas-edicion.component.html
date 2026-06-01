@@ -1,0 +1,30 @@
+<!-- <div mat-dialog-title class="titulo">
+    <span>{{operacion}}</span>
+</div> -->
+<div fxLayoutAlign="start start" fxFlexFill class="mainDiv">
+    <mat-card fxFlex="100%">
+        <mat-toolbar color="primary">{{operacion}}</mat-toolbar>
+        <mat-card-content>
+            <form [formGroup]="form" (ngSubmit)="operate()" fxLayout="column" class="form1">
+                
+                <div fxLayout="column" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="0px"
+                    fxFlexAlign="space-evenly stretch">
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Ticket</mat-label>
+                        <input formControlName="ticket" matInput autocomplete="off" />
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Descripcion</mat-label>
+                        <textarea formControlName="descripcion" matInput autocomplete="off"
+                            class="textarea-full-width1"></textarea>
+                    </mat-form-field>
+                </div>
+                <div fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="15px">
+                    <button type="submit" mat-raised-button color="primary">Registrar</button>
+                    <button mat-raised-button color="accent" type="button" (click)="close()">Cancelar</button>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>

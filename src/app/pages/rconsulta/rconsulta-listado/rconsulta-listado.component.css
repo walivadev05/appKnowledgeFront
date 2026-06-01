@@ -1,0 +1,51 @@
+mat-toolbar {
+    height: 40px;
+    padding: 10px;
+}
+
+.space{
+    margin-top: 8px;
+}  
+ 
+mat-form-field{
+    width: 100%;
+}
+
+.divbtn{
+   margin-left: 10px;
+}
+
+.formato{
+    font-weight: bold;
+    font-size: 15px;
+    padding: 0px;
+    margin: 0px;
+  
+  }
+
+.search{
+    cursor: pointer;
+}
+.edit{
+    cursor: pointer;
+    color: #187880;
+}
+
+.delete{
+    cursor: pointer;
+    color: #E15639;
+}
+
+.agregar{
+    font-size: 10px;
+    line-height: 28px;
+}
+
+.example-card {
+    max-width: 900px;
+    margin-bottom: 8px;
+  }
+
+  p{
+    white-space: pre-wrap;
+  }

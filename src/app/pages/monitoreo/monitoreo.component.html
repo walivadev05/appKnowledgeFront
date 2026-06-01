@@ -1,0 +1,113 @@
+<router-outlet></router-outlet>
+<div [hidden]="checkChildren()">
+
+    <div class="container">
+        <div fxLayoutAlign="start start" fxFlexFill class="mainDiv">
+
+            <mat-card fxFlex="100%">
+
+                <mat-toolbar color="primary">{{operacion}}</mat-toolbar>
+
+                <mat-card-content>
+                    <div fxLayout="column" fxLayoutAlign="left">
+                        <p></p>
+                        <div class="div1" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="10px">
+                            <mat-form-field appearance="outline">
+                                <mat-label>Filtro</mat-label>
+                                <input matInput (keyup)="applyFilter($event)" placeholder="Buscar" #input
+                                    autocomplete="off" />
+                            </mat-form-field>
+                        </div>
+
+                        <!-- ESTRUCTURA      -->
+
+                        <div fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%">
+                            <!-- ESTRUCTURA TABLA -->
+                            <div fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%">
+
+                                <table mat-table [dataSource]="dataSource" multiTemplateDataRows matSort
+                                    class="mat-elevation-z8">
+
+                                    @for (column of columnsToDisplay; track column) {
+                                    <ng-container matColumnDef="{{column}}">
+                                        <th mat-header-cell *matHeaderCellDef mat-sort-header>{{column}}</th>
+                                        <td mat-cell *matCellDef="let element">{{element[column]}}</td>
+
+                                    </ng-container>
+                                    }
+
+                                    <ng-container matColumnDef="acciones">
+                                        <th mat-header-cell *matHeaderCellDef> Acciones </th>
+                                        <td mat-cell *matCellDef="let row">
+                                            <mat-icon matTooltip="Registrar Nota" (click)="registrarDialogNota(row)"
+                                                class="notes" fontIcon="notes"></mat-icon>
+
+                                            <mat-icon matTooltip="Actualizar Conocimiento "
+                                                (click)="actualizarRegKnow(row)" matTooltip="Editar" class="edit"
+                                                fontIcon="edit"></mat-icon>
+                                            
+                                                <mat-icon matTooltip="Quitar de Monitoreo"
+                                                (click)="quitarMonitoreo(row)" matTooltip="Quitar" class="auto_delete"
+                                                fontIcon="auto_delete"></mat-icon>
+
+                                                <mat-icon matTooltip="Ok Monitoreo"
+                                                (click)="okMonitoreo(row)" matTooltip="Ok" class="auto_delete"
+                                                fontIcon="check_48"></mat-icon>
+  
+                                        </td>
+                                    </ng-container>
+                                    <ng-container matColumnDef="expand">
+                                        <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+                                        <td mat-cell *matCellDef="let element">
+                                            <mat-icon aria-label="expand row"
+                                                (click)="toggle(element); $event.stopPropagation()"
+                                                class="example-toggle-button"
+                                                [class.example-toggle-button-expanded]="isExpanded(element)">
+                                                <mat-icon>keyboard_arrow_down</mat-icon>
+                                            </mat-icon>
+                                        </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="expandedDetail">
+                                        <td mat-cell *matCellDef="let element"
+                                            [attr.colspan]="columnsToDisplayWithExpand.length">
+                                            <div class="example-element-detail-wrapper"
+                                                [class.example-element-detail-wrapper-expanded]="isExpanded(element)">
+
+                                                <div class="example-element-detail">
+                                                    <ul>
+                                                        <li *ngFor="let nota of listaNotas; let i = index">
+                                                            <div class="titulo_nota">
+                                                                <div>
+                                                                    <p>{{nota.fechaReg | date:"dd MM yyyy hh:mm:dd"}} :
+                                                                        {{nota.descripcion}}</p>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </ng-container>
+
+
+
+
+                                    <tr mat-header-row *matHeaderRowDef="columnsToDisplayWithExpand"></tr>
+                                    <tr mat-row *matRowDef="let element; columns: columnsToDisplayWithExpand;"
+                                        class="example-element-row" [class.example-expanded-row]="isExpanded(element)"
+                                        (click)="toggle(element)">
+                                    </tr>
+                                    <tr mat-row *matRowDef="let row; columns: ['expandedDetail']"
+                                        class="example-detail-row"></tr>
+                                </table>
+                                <mat-paginator [pageSizeOptions]="[25, 100]"
+                                    aria-label="Select page of specialties"></mat-paginator>
+                            </div>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</div>

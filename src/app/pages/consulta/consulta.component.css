@@ -1,0 +1,216 @@
+.contenedorInc {
+  display: grid;
+  /* grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); */
+  /* grid-template-columns: repeat(3,1fr); */
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  gap: 16px;
+  /* grid-auto-rows: 1fr */
+}
+
+.c-card {
+  display: flex;
+  flex-direction: column;
+  /* height: 100%; */
+  border: 2px solid #ddd;
+}
+
+.c-card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+/* CONTENEDOR FIJO DE IMAGEN */
+/* .img-container {
+  width: 100%;
+  height: 300px;
+  /*mismo alto siempre */
+/* background: #000;
+  display: flex; */
+/* align-items: center;
+  justify-content: center; 
+  overflow: hidden;
+} */
+
+.img-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* 🔥 IMÁGENES */
+/* .img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+} */
+
+.img-card {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* .zoom-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+  pointer-events: none;
+} */
+
+/* ICONO */
+/* .zoom-overlay mat-icon {
+  color: white;
+  font-size: 65px;
+  width: 65px;
+  height: 65px;
+} */
+
+/* EFECTOS */
+.img-container:hover .zoom-overlay {
+  opacity: 1;
+}
+
+.img-container:hover .img-card {
+  transform: scale(1.08);
+}
+
+/* CASO SIN IMAGEN */
+.img-container span {
+  color: red;
+  font-weight: bold;
+}
+
+/* CONTENIDO */
+mat-card-content {
+  flex-grow: 1;
+}
+
+.formato {
+  font-weight: bold;
+  font-size: 15px;
+  padding: 0px;
+  margin: 0px;
+}
+
+.titulo {
+  font-weight: bold;
+  font-size: 15px;
+  padding: 0px;
+  margin: 0px;
+}
+
+/* ATRIBUTOS DE CARD */
+.c-card mat-card-header {
+  background: linear-gradient(135deg, #ff6a00, #ff9800);
+  color: white;
+  font-weight: bold;
+  border-bottom: 2px solid #e65100;
+  justify-content: left;
+  padding: 4px;
+}
+
+.c-card mat-card-title {
+  font-size: 16px;
+  margin: 0;
+  text-align: left;
+}
+
+/* PARA QUE LO ESCRITO EN LOS PARRAFOS /n BAJE */
+p {
+  white-space: pre-wrap;
+}
+
+mat-panel-description {
+  text-align: left;
+}
+
+.mat-expansion-panel-header-description {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* CARACERISTICAS DE ARCHIVOS Y NOTAS */
+.mi-accordion1 mat-expansion-panel {
+  border: 1px solid #e65100;
+}
+
+.mi-accordion2 mat-expansion-panel {
+  border: 1px solid #4caf50;
+}
+
+/* ABRIR IMAGEN MAS PROFESIONAL */
+.dialog-imagen .mat-mdc-dialog-surface {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden;
+}
+/* .dialog-imagen .mat-mdc-dialog-container {
+    padding: 0 !important;
+}
+
+.dialog-imagen .mat-mdc-dialog-surface {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+}
+
+.dialog-imagen .mdc-dialog__surface {
+    padding: 0 !important;
+} */
+
+
+
+
+/* .mi-accordion mat-expansion-panel-header {
+  background-color: #2e7d32;
+  color: white;
+} */
+
+/* .contenedorInc {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: space-around;
+   --background-color: cyan; 
+}*/
+/*
+.c-card {
+  max-width: 600px;
+  border: 2px solid #ddd;
+}
+
+.c-card img {
+  background-color: chartreuse;
+  width: 100%;
+  height: 300px;
+  aspect-ratio: 1/1;
+  object-fit: contain;
+} */
+
+/* .c-card img[mat-card-image] {
+  background-color: chartreuse; 
+  width: 100%;
+   height: 400px; 
+  aspect-ratio: 1/1;
+  object-fit: contain;
+
+} */

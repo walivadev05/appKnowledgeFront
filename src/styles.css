@@ -1,0 +1,19 @@
+html, 
+body { 
+    height: 100%;
+    margin: 0; 
+    font-family: Roboto, "Helvetica Neue", sans-serif; 
+    background-image: url('./assets/fondologin.jpg')
+}
+.title {
+    padding: 5px;
+    background-color: cadetblue;
+    text-align: left;
+    color: white;
+    margin: 1px 1px;
+}
+
+.container {
+   padding: 10px;
+}
+

@@ -1,0 +1,305 @@
+<router-outlet></router-outlet>
+<div [hidden]="checkChildren()">
+
+    <div class="container">
+        <div fxLayoutAlign="start start" fxFlexFill class="mainDiv">
+
+            <mat-card fxFlex="100%">
+
+                <mat-toolbar color="primary">{{operacion}}</mat-toolbar>
+
+                <mat-card-content>
+                    <form [formGroup]="form" fxLayout="column" class="form1">
+                        <div fxLayout="column" fxLayoutAlign="left">
+
+                            <div class="div1" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%" fxLayoutGap="10px">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Filtro</mat-label>
+                                    <input matInput (keyup)="applyFilter($event)" placeholder="Buscar" #input
+                                        autocomplete="off" />
+                                </mat-form-field>
+
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Escoge una opcion</mat-label>
+                                    <mat-select formControlName="sistema" [(ngModel)]="selectedtipoSistema"
+                                        (ngModelChange)="selectSistema($event)" >
+                                        <!-- <option value="0">Selecciona una opción</option> -->
+                                        <mat-option [value]="0"></mat-option>
+                                        <mat-option *ngFor="let s of tipoSis" [value]="s.idSistema">
+                                            {{s.description}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+
+                                <button (click)="buscar()" mat-fab color="primary" style="padding: 15px;">
+                                    <mat-icon>search</mat-icon>
+                                </button>
+
+                                <button [routerLink]="['nuevo']" mat-fab color="primary" style="padding: 15px;">
+                                    <mat-icon>add</mat-icon>
+                                </button>
+
+                                <button (click)="exportarExcel()" mat-fab color="primary" style="padding: 15px;">
+                                    <mat-icon>file_download</mat-icon>
+                                </button>
+                            </div>
+
+                            <!-- ESTRUCTURA      -->
+
+                            <div fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%">
+                                <!-- ESTRUCTURA TABLA -->
+                                <div fxFlex="50%" fxFlex.sm="100%" fxFlex.xs="100%">
+                                    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+
+                                        <ng-container matColumnDef="ticket">
+                                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Ticket </th>
+                                            <td mat-cell *matCellDef="let element"> {{element.Ticket}} </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="sistema">
+                                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Sistema </th>
+                                            <td mat-cell *matCellDef="let element"> {{element.Sistema}} </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="titulo">
+                                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Titulo </th>
+                                            <td mat-cell *matCellDef="let element"> {{element.Titulo}} </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="categoria">
+                                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Categoria </th>
+                                            <td mat-cell *matCellDef="let element"> {{element.Categoria}} </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="Base">
+                                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Base Datos </th>
+                                            <td mat-cell *matCellDef="let element"> {{element.des_parametro}} </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="issue">
+                                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Issue </th>
+                                            <td mat-cell *matCellDef="let element"> {{element.issue}} </td>
+                                        </ng-container>
+                                        <!-- 
+                                    <ng-container matColumnDef="descripcion">
+                                        <th mat-header-cell *matHeaderCellDef mat-sort-header> Descripcion </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.description}} </td>
+                                    </ng-container> -->
+
+                                        <!-- Actions Column -->
+                                        <ng-container matColumnDef="acciones">
+                                            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+                                            <td mat-cell *matCellDef="let row" style="width: 110px;">
+
+                                                <mat-icon (click)="verkrecord(row.idKrecord)" matTooltip="Ver"
+                                                    class="search" fontIcon="search"></mat-icon>
+
+                                                <!--    <button mat-button color="primary" [routerLink]="['editar', row.idKrecord]">
+                                                <mat-icon>mode_edit</mat-icon>
+                                            </button> -->
+                                                <!-- DELETE -->
+
+                                                <mat-icon [routerLink]="['editar', row.idKrecord]" matTooltip="Editar"
+                                                    class="edit" fontIcon="edit"></mat-icon>
+
+                                                <mat-icon (click)="DeshabilitarRegConocimiento(row.idKrecord,0)"
+                                                    matTooltip="Inhabilitar" class="delete"
+                                                    fontIcon="delete"></mat-icon>
+                                                <!--  <mat-icon (click)="registrarDialogNota(row)" matTooltip="Registrar Nota"
+                                                class="notes" fontIcon="notes"></mat-icon> -->
+                                            </td>
+                                        </ng-container>
+
+                                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+                                    </table>
+                                    <mat-paginator [pageSizeOptions]="[20,40,60]" showFirstLastButtons
+                                        aria-label="Select page of periodic rows">
+                                    </mat-paginator>
+                                </div>
+                                <div class="space" fxFlex="1%"></div>
+                                <!-- ESTRUCTURA REGISTRO DE CONOCIMIENTO -->
+                                <div fxFlex="50%" fxFlex.sm="100%" fxFlex.xs="100%">
+
+                                    @if (mostrarRC) {
+                                    <mat-card class="example-card" *ngFor="let kr of lstKrecordDTO1">
+                                        <mat-card-header>
+                                            <!-- <div mat-card-avatar class="example-header-image"></div> -->
+                                            <mat-card-title>{{kr.Ticket}} - {{kr.Titulo}}</mat-card-title>
+                                        </mat-card-header>
+                                        <p></p>
+                                        <!-- <img mat-card-image [src]="imagenData" /> -->
+                                        <img mat-card-image [src]="url" />
+                                        <p></p>
+                                        <p></p>
+                                        <mat-card-content>
+                                            <mat-card-subtitle>Fecha: {{mosfecha}}</mat-card-subtitle>
+                                            <p></p>
+                                            <p></p>
+                                            <p class="formato">DESCRIPCION ERROR</p>
+                                            <p></p>
+                                            <p>{{kr.objkrecord.description}}</p>
+                                            <p></p>
+                                            <p></p>
+                                            <p class="formato">SOLUCION</p>
+                                            <p></p>
+                                            <p>{{kr.objkrecord.des_solucion}}</p>
+                                            <p></p>
+                                            <p></p>
+                                            <p class="formato">TITULO QUERY</p>
+                                            <p></p>
+                                            <p>{{kr.objkrecord.rconsulta.titulo}}</p>
+                                            <p></p>
+                                            <p></p>
+                                            <p class="formato">CONSULTA PREVIA</p>
+                                            <p></p>
+                                            <p>{{kr.objkrecord.rconsulta.prevquery}}</p>
+                                            <p></p>
+                                            <p></p>
+                                            <p class="formato">CONSULTA</p>
+                                            <p></p>
+                                            <p>{{kr.objkrecord.rconsulta.primquery}}</p>
+                                            <p></p>
+                                            <p></p>
+                                            <p class="formato">ISSUE: {{kr.objkrecord.issue}}</p>
+                                            <p></p>
+                                            <p></p>
+                                            <p class="formato">Estado : {{kr.objkrecord.estado.titulo}}</p>
+                                            <p></p>
+                                            <p></p>
+                                            <p class="formato">Responsable: {{kr.objkrecord.responsable.titulo}}</p>
+                                            <p></p>
+                                            <!-- <p class="formato">
+                                             <mat-checkbox (click)="actualizarMonitoreo(kr.objkrecord.idKrecord)" color="primary" [checked]="opcMonitoreo">Checked</mat-checkbox>
+                                        </p> -->
+                                            <p></p>
+                                            <!--  <p> <a href="{{kr.url}}">{{kr.nombreArchivo}}</a></p>-->
+                                            <!--  <div id="barchivo">
+                                                <ul>
+                                                    <li *ngFor="let det of kr.listArchivoKrecord; let i = index">
+                                                        <a href="{{det.url}}">{{i + 1}}: {{det.nombreArchivo}}</a>
+                                                        <mat-icon (click)="deleteArchivos(i)" matTooltip="Eliminar Archivo"
+                                                            class="delete" fontIcon="delete"></mat-icon>
+                                                    </li>
+                                                </ul>
+                                            </div> -->
+
+
+                                            <mat-card>
+                                                <div class="titulo_nota">
+                                                    <div>
+                                                        <p class="formato12">ARCHIVOS ADJUNTOS</p>
+                                                    </div>
+                                                    <div>
+                                                        <button id="selectButton" mat-raised-button color="primary"
+                                                            (click)="fileInput.click()">Agregar</button>
+                                                        <input type="file" #fileInput hidden multiple
+                                                            (change)="selectFile($event,kr.objkrecord)"
+                                                            style="display:none;">
+                                                    </div>
+                                                </div>
+                                                <ul> 
+                                                    <li *ngFor="let arch of lstArchivos; let i = index">
+                                                        <div class="titulo_nota">
+                                                            <div>
+                                                                <a href="{{arch.url}}">{{arch.nombreArchivo}}</a>
+                                                            </div>
+                                                            <div>
+                                                                @if(arch.tipoArchivo!==1){
+                                                                <mat-icon
+                                                                    (click)="deleteArchivos(arch.idArchivoKrec,kr.objkrecord.idKrecord)"
+                                                                    matTooltip="Eliminar Archivo" class="delete"
+                                                                    fontIcon="delete"></mat-icon>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </mat-card>
+                                            <!-- <mat-list role="list">
+                                                <mat-list-item role="listitem"
+                                                    *ngFor="let arch of lstArchivos; let i = index">
+                                                    <div class="lstArch">
+                                                        <div>
+                                                            
+                                                        </div>
+                                                        <div>
+                                                            @if(arch.tipoArchivo!==1){
+                                                            <mat-icon
+                                                                (click)="deleteArchivos(arch.idArchivoKrec,kr.idKrecord)"
+                                                                matTooltip="Eliminar Archivo" class="delete"
+                                                                fontIcon="delete"></mat-icon>
+                                                            }
+
+                                                        </div>
+                                                    </div>
+                                                </mat-list-item>
+                                            </mat-list>
+                                        -->
+
+                                            <p></p>
+                                            <p></p>
+
+                                            <mat-card>
+                                                <div class="titulo_nota">
+                                                    <p class="formato12">NOTAS</p>
+                                                    <button id="selectButton1" mat-raised-button color="primary"
+                                                        (click)="registrarDialogNota(kr)">Agregar</button>
+                                                </div>
+                                                <ul>
+                                                    <li *ngFor="let nota of listaNotas; let i = index">
+                                                        <div class="titulo_nota">
+                                                            <div>
+                                                                <p>{{nota.descripcion}}</p>
+                                                            </div>
+                                                            <div>
+                                                                <mat-icon (click)="deleteNotas(nota.idNota,nota.ticket)"
+                                                                    matTooltip="Eliminar Nota" class="delete"
+                                                                    fontIcon="delete"></mat-icon>
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+
+
+
+                                                <!-- <mat-list role="list">
+                                                <mat-list-item role="listitem"
+                                                    *ngFor="let nota of listaNotas; let i = index">
+                                                    <div class="lstArch">
+                                                        <div>
+                                                            <p>{{i + 1}}: {{nota.descripcion}}</p>
+                                                        </div>
+                                                        <div>
+                                                            <mat-icon (click)="deleteNotas(nota.idNota,nota.ticket)"
+                                                                matTooltip="Eliminar Nota" class="delete"
+                                                                fontIcon="delete"></mat-icon>
+                                                        </div>
+                                                    </div>
+                                                </mat-list-item>
+
+                                            </mat-list>
+ -->
+                                            </mat-card>
+                                        </mat-card-content>
+                                        <mat-card-actions>
+
+                                        </mat-card-actions>
+                                    </mat-card>
+
+                                    }
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </mat-card-content>
+            </mat-card>
+
+        </div>
+    </div>
+
+
+</div>

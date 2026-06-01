@@ -1,0 +1,28 @@
+
+mat-form-field {
+  width: 100%;
+}
+
+.action {
+    padding: 0px 15px 10px;
+  }
+  
+button {
+    flex: 1;
+}
+
+ .titulo{
+    text-align: center;
+  }
+
+.textarea-full-width1 {    
+    height: 300px; 
+    width: 100%;
+}
+.form1{
+  padding: 15px;
+}
+
+.mainDiv mat-card{
+  padding: 0px;
+}

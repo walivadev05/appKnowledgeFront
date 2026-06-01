@@ -1,0 +1,116 @@
+/* table {
+    width: 100%;
+}
+
+td,
+th {
+    width: 1%;
+} */
+
+
+mat-toolbar {
+  height: 40px;
+  padding: 10px;
+}
+
+.space{
+    margin-top: 8px;
+}  
+.search {
+  cursor: pointer;
+}
+
+.edit {
+  cursor: pointer;
+  color: #187880;
+}
+
+.delete {
+  cursor: pointer;
+  color: #e15639;
+}
+
+.example-card {
+  max-width: 900px;
+  margin-bottom: 8px;
+}
+
+img {
+  margin: 0px 20px;
+}
+
+/* .example-header-image {
+    background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
+    background-size: cover;
+  } */
+
+mat-form-field {
+  /* padding: 8px 0px; */
+  width: 20%;
+}
+
+.div1 {
+  /* background-color: chartreuse; */
+  padding: 4px 4px;
+}
+.div2 {
+  background-color: cyan;
+}
+
+.div3 {
+  background-color: rgb(143, 41, 118);
+}
+.div4 {
+  background-color: gold;
+}
+.div5 {
+  background-color: darkorange;
+}
+.div6 {
+  background-color: mediumspringgreen;
+}
+
+.textarea-full-width {
+  height: 100px;
+  width: 100%;
+  /* border-style: solid;*/
+}
+
+/* #barchivo ul{
+    list-style: none;
+}
+
+#barchivo ul li{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+} */
+
+.titulo_nota {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+}
+
+/* #barchivo ul li a{
+    text-decoration:none;
+    cursor: default;
+    color: black;
+} */
+p{
+  white-space: pre-wrap;
+}
+.formato{
+  font-weight: bold;
+  font-size: 15px;
+  padding: 0px;
+  margin: 0px;
+
+}
+.formato12{
+  font-weight: bold;
+  font-size: 12px;
+  padding: 0px;
+  margin: 0px;
+
+}

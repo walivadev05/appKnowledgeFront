@@ -1,0 +1,161 @@
+<router-outlet></router-outlet>
+<div [hidden]="checkChildren()">
+  <div class="container">
+    <div fxLayoutAlign="start start" fxFlexFill class="mainDiv">
+      <mat-card fxFlex="100%">
+        <mat-toolbar color="primary">{{ operacion }}</mat-toolbar>
+
+        <mat-card-content>
+          <form [formGroup]="form" fxLayout="column" class="form1">
+            <div fxLayout="column" fxLayoutAlign="left">
+              <p></p>
+              <div fxFlex="100%" fxLayoutGap="10px" fxlayout="row">
+                <mat-form-field fxFlex appearance="outline">
+                  <mat-label>Filtro</mat-label>
+                  <input
+                    matInput
+                    formControlName="titleError"
+                    placeholder="Buscar"
+                    #input
+                    autocomplete="off"
+                  />
+                </mat-form-field>
+
+                <button
+                  (click)="buscar()"
+                  mat-fab
+                  color="primary"
+                  style="padding: 15px"
+                >
+                  <mat-icon>search</mat-icon>
+                </button>
+              </div>
+
+              <!-- ESTRUCTURA REGISTRO DE CONOCIMIENTO -->
+              <div fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%">
+                <div class="contenedorInc">
+                  <mat-card class="c-card" *ngFor="let kr of lstKrecordDTO">
+                    <mat-card-header>
+                      <mat-card-title
+                        >{{ kr.Ticket }} - {{ kr.Titulo }}</mat-card-title
+                      >
+                      <!-- <mat-card-title>{{m.descripcion | slice:0:25}}</mat-card-title>  -->
+                    </mat-card-header>
+                    <p></p>
+                    <!-- <img mat-card-image [src]="kr.url" /> -->
+                    <!-- <img *ngIf="kr.url" [src]="kr.url" /> -->
+                    <!-- <span *ngIf="!kr.url">NO TIENE IMAGEN</span> -->
+                    <div class="img-container">
+                      <img
+                        mat-card-image
+                        *ngIf="kr.url"
+                        [src]="kr.url"
+                        class="img-card"
+                         (click)="abrirImagen(kr.url)"
+                      />
+                      <span *ngIf="!kr.url">NO TIENE IMAGEN</span>
+
+                      <div class="zoom-overlay">
+                        <mat-icon>zoom_in</mat-icon>
+                        <!-- <mat-icon style="color:red">zoom_in</mat-icon> -->
+                      </div>
+                    </div>
+
+                    <p></p>
+                    <mat-card-content>
+                      <p class="formato">DESCRIPCION ERROR</p>
+                      <p></p>
+                      <p>{{ kr.objkrecord.description }}</p>
+                      <p></p>
+                      <p></p>
+                      <p class="formato">SOLUCION</p>
+                      <p></p>
+                      <p>{{ kr.objkrecord.des_solucion }}</p>
+                      <p></p>
+                      <p></p>
+                      <p class="formato">
+                        Responsable: {{ kr.objkrecord.responsable.titulo }}
+                      </p>
+                      <p></p>
+                      <p></p>
+                      @if (kr.lstArchivos?.length > 0) {
+                        <mat-accordion multi="true" class="mi-accordion2">
+                          <mat-expansion-panel>
+                            <!-- HEADER -->
+                            <mat-expansion-panel-header>
+                              <mat-panel-title>
+                                <!-- Nota - {{ i + 1 }} -->
+                                <!-- {{ item.titulo }} -->
+                                ARCHIVOS
+                              </mat-panel-title>
+                              <mat-panel-description>
+                                <!-- Click para ver detalles -->
+                                <!-- Archivo  -->
+                              </mat-panel-description>
+                            </mat-expansion-panel-header>
+                            <!-- CONTENIDO -->
+                            <div
+                              *ngFor="let arch of kr.lstArchivos; let i = index"
+                            >
+                              <!-- <p>{{ nota.descripcion }}</p> -->
+                              <a href="{{ arch.url }}">{{
+                                arch.nombreArchivo
+                              }}</a>
+                              <p></p>
+                            </div>
+                          </mat-expansion-panel>
+                        </mat-accordion>
+                      }
+                      <p></p>
+
+                      @if (kr.listaNotas?.length > 0) {
+                        <mat-accordion multi="true" class="mi-accordion1">
+                          <mat-expansion-panel>
+                            <!-- HEADER -->
+                            <mat-expansion-panel-header>
+                              <mat-panel-title>
+                                <!-- Nota - {{ i + 1 }} -->
+                                <!-- {{ item.titulo }} -->
+                                NOTAS
+                              </mat-panel-title>
+                              <mat-panel-description>
+                                <!-- Click para ver detalles -->
+                                <!-- Nota - {{ i + 1 }} -->
+                              </mat-panel-description>
+                            </mat-expansion-panel-header>
+                            <!-- CONTENIDO -->
+
+                            <div
+                              *ngFor="let nota of kr.listaNotas; let i = index"
+                            >
+                              <p>{{ nota.descripcion }}</p>
+                            </div>
+                          </mat-expansion-panel>
+                        </mat-accordion>
+                      }
+                    </mat-card-content>
+                    <mat-card-actions>
+                      <!-- <mat-icon (click)="openDialogVer(kr.objkrecord)" matTooltip="Ver"
+                                                class="search" fontIcon="search"></mat-icon> -->
+                      <button
+                        id="selectButton1"
+                        mat-raised-button
+                        color="primary"
+                        (click)="openDialogVer(kr.objkrecord)"
+                      >
+                        Detalle
+                      </button>
+
+                      <!-- <button matButton>LIKE</button>
+                                            <button matButton>SHARE</button> -->
+                    </mat-card-actions>
+                  </mat-card>
+                </div>
+              </div>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
